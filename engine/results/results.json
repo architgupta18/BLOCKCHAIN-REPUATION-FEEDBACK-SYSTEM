@@ -1,0 +1,578 @@
+{
+  "seeds": 30,
+  "methods": [
+    "simple",
+    "weighted",
+    "time_decay",
+    "stake_weighted",
+    "proposed_mean",
+    "proposed_lb"
+  ],
+  "labels": {
+    "simple": "Simple avg.",
+    "weighted": "Weighted avg.",
+    "time_decay": "Time-decay",
+    "stake_weighted": "Stake-weighted",
+    "proposed_mean": "Proposed (mean)",
+    "proposed_lb": "Proposed (LB)"
+  },
+  "sybil": {
+    "experiment": "sybil_inflation",
+    "seeds": 30,
+    "columns": [
+      "10",
+      "30",
+      "100"
+    ],
+    "results": {
+      "10": {
+        "simple": {
+          "mean": 0.28171713582785635,
+          "ci95": 0.013124103085731326,
+          "label": "Simple avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "weighted": {
+          "mean": 0.17846306833467274,
+          "ci95": 0.009913989919644635,
+          "label": "Weighted avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "time_decay": {
+          "mean": 0.37771423731604314,
+          "ci95": 0.01659053658076648,
+          "label": "Time-decay",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "stake_weighted": {
+          "mean": 0.16830409394097948,
+          "ci95": 0.03259723629868252,
+          "label": "Stake-weighted",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "proposed_mean": {
+          "mean": 0.01768290054471815,
+          "ci95": 0.0012476741677630468,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.013777854638950279,
+          "ci95": 0.0010276168800411871,
+          "label": "Proposed (LB)"
+        }
+      },
+      "30": {
+        "simple": {
+          "mean": 0.4925969024370213,
+          "ci95": 0.013447434284882947,
+          "label": "Simple avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "weighted": {
+          "mean": 0.3672683992059822,
+          "ci95": 0.013798504714915505,
+          "label": "Weighted avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "time_decay": {
+          "mean": 0.5782195166036938,
+          "ci95": 0.013978217886701267,
+          "label": "Time-decay",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "stake_weighted": {
+          "mean": 0.33440611029044764,
+          "ci95": 0.043412028449715624,
+          "label": "Stake-weighted",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "proposed_mean": {
+          "mean": 0.05183272026130548,
+          "ci95": 0.003541167808735319,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.042557049358341224,
+          "ci95": 0.0032170437073133916,
+          "label": "Proposed (LB)"
+        }
+      },
+      "100": {
+        "simple": {
+          "mean": 0.6707244660102589,
+          "ci95": 0.009376150286430948,
+          "label": "Simple avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "weighted": {
+          "mean": 0.5870066738270694,
+          "ci95": 0.010795907066556108,
+          "label": "Weighted avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "time_decay": {
+          "mean": 0.7135843609597287,
+          "ci95": 0.009900445566835997,
+          "label": "Time-decay",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "stake_weighted": {
+          "mean": 0.5410637357090999,
+          "ci95": 0.037509856041047576,
+          "label": "Stake-weighted",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "proposed_mean": {
+          "mean": 0.14442438547707045,
+          "ci95": 0.006209602848059669,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.13193316635054847,
+          "ci95": 0.006440639935989714,
+          "label": "Proposed (LB)"
+        }
+      }
+    }
+  },
+  "collusion": {
+    "experiment": "collusion_ring",
+    "seeds": 30,
+    "columns": [
+      "5",
+      "10",
+      "20"
+    ],
+    "results": {
+      "5": {
+        "simple": {
+          "mean": 0.13656037272317942,
+          "ci95": 0.005183883994310713,
+          "label": "Simple avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "weighted": {
+          "mean": 0.07813989057416817,
+          "ci95": 0.0029060101637265042,
+          "label": "Weighted avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "time_decay": {
+          "mean": 0.18361712695703677,
+          "ci95": 0.008874361724043664,
+          "label": "Time-decay",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "stake_weighted": {
+          "mean": 0.06450258632931677,
+          "ci95": 0.012267937286031658,
+          "label": "Stake-weighted",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "proposed_mean": {
+          "mean": 0.005764844134702724,
+          "ci95": 0.00027130504853850146,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.004406069081354266,
+          "ci95": 0.000199047863103236,
+          "label": "Proposed (LB)"
+        }
+      },
+      "10": {
+        "simple": {
+          "mean": 0.25172878157592676,
+          "ci95": 0.00790837502709587,
+          "label": "Simple avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "weighted": {
+          "mean": 0.15596959618467873,
+          "ci95": 0.005152138661356122,
+          "label": "Weighted avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "time_decay": {
+          "mean": 0.3218068968000776,
+          "ci95": 0.011454611478738112,
+          "label": "Time-decay",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "stake_weighted": {
+          "mean": 0.12653522877863807,
+          "ci95": 0.01839534612910934,
+          "label": "Stake-weighted",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "proposed_mean": {
+          "mean": 0.013946260187217178,
+          "ci95": 0.0006144999806159039,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.010799733485974785,
+          "ci95": 0.0004596332420712304,
+          "label": "Proposed (LB)"
+        }
+      },
+      "20": {
+        "simple": {
+          "mean": 0.3916220759207187,
+          "ci95": 0.009487249809183786,
+          "label": "Simple avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "weighted": {
+          "mean": 0.26917045941794393,
+          "ci95": 0.007390289440407358,
+          "label": "Weighted avg.",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "time_decay": {
+          "mean": 0.4641519867097086,
+          "ci95": 0.012380123526767765,
+          "label": "Time-decay",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "stake_weighted": {
+          "mean": 0.21859168171100268,
+          "ci95": 0.022845716124850708,
+          "label": "Stake-weighted",
+          "p_vs_proposed": 1.862645149230957e-09
+        },
+        "proposed_mean": {
+          "mean": 0.03594968650013638,
+          "ci95": 0.0015674834511728922,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.028774139234640946,
+          "ci95": 0.0012648928904105653,
+          "label": "Proposed (LB)"
+        }
+      }
+    }
+  },
+  "whitewash": {
+    "experiment": "whitewash_newcomer",
+    "seeds": 30,
+    "columns": [
+      "WG-0",
+      "WG-3",
+      "NP-0",
+      "NP-3"
+    ],
+    "results": {
+      "WG-0": {
+        "simple": {
+          "mean": 0.3503223652070822,
+          "ci95": 0.010259107755311747,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.3485967323061004,
+          "ci95": 0.01071690646093122,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.34888107406161034,
+          "ci95": 0.009906506919461943,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.3320439103574922,
+          "ci95": 0.022539656758239174,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.2318424936970139,
+          "ci95": 0.012756726350199766,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.02735061137160907,
+          "ci95": 0.004457140674276081,
+          "label": "Proposed (LB)"
+        }
+      },
+      "WG-3": {
+        "simple": {
+          "mean": 0.00865569854041552,
+          "ci95": 0.03321788993121213,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.004707843417211454,
+          "ci95": 0.033502491835874164,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.007160862161955188,
+          "ci95": 0.03336339892357016,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.019742323055904894,
+          "ci95": 0.046379929863532496,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.12448360608120379,
+          "ci95": 0.019024967533477627,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.007667505527691295,
+          "ci95": 0.007663834838331954,
+          "label": "Proposed (LB)"
+        }
+      },
+      "NP-0": {
+        "simple": {
+          "mean": 0.4,
+          "ci95": 0.0,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.4,
+          "ci95": 0.0,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.4,
+          "ci95": 0.0,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.4,
+          "ci95": 0.0,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.4,
+          "ci95": 0.0,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.7999999999941793,
+          "ci95": 0.0,
+          "label": "Proposed (LB)"
+        }
+      },
+      "NP-3": {
+        "simple": {
+          "mean": -0.005555555555555521,
+          "ci95": 0.02443211113455554,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": -0.004305555555555522,
+          "ci95": 0.024328819824058517,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": -0.005576880282599135,
+          "ci95": 0.024423876004733606,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": -0.0010042735042735192,
+          "ci95": 0.03791502574096368,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.2771992958649607,
+          "ci95": 0.016712047818321012,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.6356447929167188,
+          "ci95": 0.02422433372222099,
+          "label": "Proposed (LB)"
+        }
+      }
+    }
+  },
+  "clean": {
+    "experiment": "clean",
+    "seeds": 30,
+    "columns": [
+      "clean_error",
+      "stability"
+    ],
+    "results": {
+      "clean_error": {
+        "simple": {
+          "mean": 0.016814127145057953,
+          "ci95": 0.0007485257689241706,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.016961979105791183,
+          "ci95": 0.0007312206240557213,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.018149323976370778,
+          "ci95": 0.0009930730085815195,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.03143630647578512,
+          "ci95": 0.0019261442493045107,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.04619759577266102,
+          "ci95": 0.002508177972321758,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.1732462889271692,
+          "ci95": 0.004306558637435499,
+          "label": "Proposed (LB)"
+        }
+      },
+      "stability": {
+        "simple": {
+          "mean": 0.012228769733309544,
+          "ci95": 0.0003633046481090268,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.012386176900402742,
+          "ci95": 0.00036315888774218584,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.01482387559611838,
+          "ci95": 0.00040403997119257555,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.019725335598727394,
+          "ci95": 0.000723859070251456,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.01777296383249237,
+          "ci95": 0.00043863424287011863,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.021676974828711316,
+          "ci95": 0.0011426804608352078,
+          "label": "Proposed (LB)"
+        }
+      }
+    }
+  },
+  "stress": {
+    "experiment": "stress",
+    "seeds": 30,
+    "columns": [
+      "1000 unverified Sybils",
+      "100 Sybils with tokens",
+      "100 Sybils, tokens, 0.2 stake"
+    ],
+    "results": {
+      "1000 unverified Sybils": {
+        "simple": {
+          "mean": 0.7811467114882993,
+          "ci95": 0.00925732344357905,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.7670001381108532,
+          "ci95": 0.008682612503627386,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.7854241673526444,
+          "ci95": 0.010327020596987889,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.7449993341478565,
+          "ci95": 0.023634468604202603,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.17581532030094443,
+          "ci95": 0.007583784277745327,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.16317448405898177,
+          "ci95": 0.0071248246421842425,
+          "label": "Proposed (LB)"
+        }
+      },
+      "100 Sybils with tokens": {
+        "simple": {
+          "mean": 0.6707244660102589,
+          "ci95": 0.009376150286430948,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.6746225141228075,
+          "ci95": 0.008573865539043676,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.7135843609597287,
+          "ci95": 0.009900445566835997,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.5410637357090999,
+          "ci95": 0.037509856041047576,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.4561177338130721,
+          "ci95": 0.010490713154476817,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.5293070426792837,
+          "ci95": 0.020207441122934003,
+          "label": "Proposed (LB)"
+        }
+      },
+      "100 Sybils, tokens, 0.2 stake": {
+        "simple": {
+          "mean": 0.6707244660102589,
+          "ci95": 0.009376150286430948,
+          "label": "Simple avg."
+        },
+        "weighted": {
+          "mean": 0.6746225141228075,
+          "ci95": 0.008573865539043676,
+          "label": "Weighted avg."
+        },
+        "time_decay": {
+          "mean": 0.7135843609597287,
+          "ci95": 0.009900445566835997,
+          "label": "Time-decay"
+        },
+        "stake_weighted": {
+          "mean": 0.7625023858849042,
+          "ci95": 0.02377202889094455,
+          "label": "Stake-weighted"
+        },
+        "proposed_mean": {
+          "mean": 0.6176433606952862,
+          "ci95": 0.00687600330016501,
+          "label": "Proposed (mean)"
+        },
+        "proposed_lb": {
+          "mean": 0.7735826809948776,
+          "ci95": 0.010491661209732488,
+          "label": "Proposed (LB)"
+        }
+      }
+    }
+  }
+}

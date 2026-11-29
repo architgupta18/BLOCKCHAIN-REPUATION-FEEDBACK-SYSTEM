@@ -1,0 +1,20 @@
+[project]
+name = "chaintrust-engine"
+version = "1.0.0"
+description = "Evidence-weighted Beta reputation engine, attack simulator and heuristic detector for ChainTrust"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["chaintrust_engine"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
