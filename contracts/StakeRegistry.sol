@@ -9,7 +9,8 @@ pragma solidity ^0.8.24;
 /// misbehave, and immediately exit before being slashed.
 contract StakeRegistry {
     address public owner;
-    uint256 public constant MIN_STAKE = 0.01 ether;
+    /// @dev Set at deploy time: 0.01 ETH matches the paper; testnets may use less.
+    uint256 public immutable MIN_STAKE;
     uint256 public constant WITHDRAWAL_DELAY = 3 days;
 
     mapping(address => uint256) public stakeOf;
@@ -33,8 +34,10 @@ contract StakeRegistry {
         _;
     }
 
-    constructor() {
+    constructor(uint256 _minStake) {
+        require(_minStake > 0, "StakeRegistry: zero min stake");
         owner = msg.sender;
+        MIN_STAKE = _minStake;
     }
 
     /// @notice Authorize (or revoke) a contract — typically IdentityRegistry
