@@ -8,7 +8,7 @@ describe("StakeRegistry", function () {
   beforeEach(async function () {
     [owner, alice, bob, slasherStub] = await ethers.getSigners();
     const StakeRegistry = await ethers.getContractFactory("StakeRegistry");
-    stakeRegistry = await StakeRegistry.deploy();
+    stakeRegistry = await StakeRegistry.deploy(ethers.parseEther("0.01"));
     await stakeRegistry.waitForDeployment();
   });
 
@@ -16,6 +16,15 @@ describe("StakeRegistry", function () {
     await stakeRegistry.connect(alice).deposit({ value: ethers.parseEther("0.02") });
     expect(await stakeRegistry.stakeOf(alice.address)).to.equal(ethers.parseEther("0.02"));
     expect(await stakeRegistry.isAboveMinStake(alice.address)).to.equal(true);
+  });
+
+  it("uses the minimum stake chosen at deploy time (e.g. a cheaper testnet setting)", async function () {
+    const StakeRegistry = await ethers.getContractFactory("StakeRegistry");
+    const cheap = await StakeRegistry.deploy(ethers.parseEther("0.001"));
+    expect(await cheap.MIN_STAKE()).to.equal(ethers.parseEther("0.001"));
+    await cheap.connect(alice).deposit({ value: ethers.parseEther("0.001") });
+    expect(await cheap.isAboveMinStake(alice.address)).to.equal(true);
+    await expect(StakeRegistry.deploy(0)).to.be.revertedWith("StakeRegistry: zero min stake");
   });
 
   it("rejects a zero-value deposit", async function () {

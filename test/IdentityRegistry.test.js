@@ -8,7 +8,7 @@ describe("IdentityRegistry", function () {
     [owner, alice, bob, issuer] = await ethers.getSigners();
 
     const StakeRegistry = await ethers.getContractFactory("StakeRegistry");
-    stakeRegistry = await StakeRegistry.deploy();
+    stakeRegistry = await StakeRegistry.deploy(ethers.parseEther("0.01"));
     await stakeRegistry.waitForDeployment();
 
     const IdentityRegistry = await ethers.getContractFactory("IdentityRegistry");
