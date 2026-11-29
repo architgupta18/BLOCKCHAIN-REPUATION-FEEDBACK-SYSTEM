@@ -196,6 +196,12 @@ def status():
     }
 
 
+@app.get("/api/deployment")
+def deployment():
+    """Addresses + ABIs, so the web app needs no rebuild after a redeploy."""
+    return S.chain.deployment
+
+
 @app.get("/api/contexts")
 def contexts():
     return [{"label": k, "name": v, "hash": context_hash(k)} for k, v in config.CONTEXTS.items()]

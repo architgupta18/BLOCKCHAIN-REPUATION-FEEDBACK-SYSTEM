@@ -17,6 +17,9 @@ Features per rater (each in [0, 1]):
   overlap      mean Jaccard overlap between the rater's subject set and that
                of each co-rater (rings rate the same targets)
   unverified   share of the rater's ratings without an interaction token
+
+cohort, burst and overlap are scaled by `unverified`: those patterns only
+raise risk when they are not backed by confirmed orders.
 """
 
 from __future__ import annotations
@@ -102,8 +105,11 @@ def analyze(ratings: Iterable[Rating], now: float, params: DetectorParams = Dete
             cohort = overlap = 0.0
         burst = sum(1 for r in mine if in_burst(r.subject, r.timestamp)) / n
         unverified = sum(1 for r in mine if not r.verified) / n
-        raw = (p.w_reciprocal * reciprocal + p.w_cohort * cohort + p.w_burst * burst
-               + p.w_overlap * overlap + p.w_unverified * unverified)
+        # Timing and overlap patterns are common among honest buyers too (a
+        # popular stall gets bursts from the same crowd), so they only count
+        # to the extent the account's ratings lack confirmed orders.
+        raw = (p.w_reciprocal * reciprocal + p.w_unverified * unverified
+               + unverified * (p.w_cohort * cohort + p.w_burst * burst + p.w_overlap * overlap))
         risk = min(p.risk_cap, raw)
         if j in confirmed:
             state = "D"

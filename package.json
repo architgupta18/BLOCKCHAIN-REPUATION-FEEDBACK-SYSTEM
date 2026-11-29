@@ -1,7 +1,7 @@
 {
   "name": "chaintrust-reputation",
   "version": "1.0.0",
-  "description": "Blockchain-based decentralized trust and reputation system with Sybil resistance and rater privacy (IILM University B.Tech CSE capstone project — working Solidity implementation).",
+  "description": "ChainTrust: blockchain-based decentralized trust and reputation system with Sybil resistance and rater privacy (IILM University B.Tech CSE project).",
   "main": "hardhat.config.js",
   "license": "MIT",
   "scripts": {
@@ -9,10 +9,16 @@
     "test": "hardhat test",
     "coverage": "hardhat coverage",
     "node": "hardhat node",
-    "ui": "node ui/serve.js",
     "deploy:local": "hardhat run scripts/deploy.js --network localhost",
     "issue-credential": "hardhat run scripts/issueCredential.js --network localhost",
-    "verify-credential": "node scripts/verifyCredential.js"
+    "verify-credential": "node scripts/verifyCredential.js",
+    "dev": "bash scripts/dev.sh",
+    "dev:empty": "bash scripts/dev.sh --empty",
+    "seed": "hardhat run scripts/seed-demo.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "test:all": "hardhat test && cd engine && python3 -m pytest -q",
+    "simulate": "cd engine && python3 -m chaintrust_engine --seeds 30 --out results/results.json",
+    "web:dev": "cd frontend && npx vite"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",

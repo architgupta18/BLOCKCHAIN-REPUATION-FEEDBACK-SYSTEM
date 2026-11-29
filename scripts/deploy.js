@@ -5,8 +5,8 @@ const path = require("path");
 /**
  * Deploys StakeRegistry, IdentityRegistry, MockZKVerifier and
  * ReputationEngine (v2), wires permissions, and writes addresses + ABIs to
- * deployments/<chainId>.json (read by the backend) and
- * frontend/src/deployment.json (read by the web app).
+ * deployments/<chainId>.json. The backend reads that file and serves it to
+ * the web app at /api/deployment.
  *
  * Environment (all optional):
  *   BACKEND_ADDRESS     address of the backend service key. It becomes the
@@ -86,10 +86,7 @@ async function main() {
   };
 
   const root = path.join(__dirname, "..");
-  const outputs = [
-    path.join(root, "deployments", `${chainId}.json`),
-    path.join(root, "frontend", "src", "deployment.json"),
-  ];
+  const outputs = [path.join(root, "deployments", `${chainId}.json`)];
   for (const p of outputs) {
     fs.mkdirSync(path.dirname(p), { recursive: true });
     fs.writeFileSync(p, JSON.stringify(output, null, 2));

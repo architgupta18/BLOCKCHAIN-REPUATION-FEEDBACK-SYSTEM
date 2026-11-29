@@ -187,3 +187,11 @@ def test_detector_flags_a_mutual_rating_ring():
     assert all(rep[r].state in ("B", "C") for r in ring)
     assert all(rep[f"h{i}"].state == "A" for i in range(10))
     assert max(r.risk for r in rep.values()) <= 0.8
+
+
+def test_detector_does_not_flag_honest_buyers_who_rate_together():
+    # 10 buyers join together and all rate the same 3 stalls in one burst,
+    # but every rating comes from a confirmed order.
+    ratings = [Rating(f"h{i}", f"p{s}", 4, NOW - 0.01 * i * DAY, True) for i in range(10) for s in range(3)]
+    rep = analyze(ratings, NOW)
+    assert all(r.state == "A" for r in rep.values())

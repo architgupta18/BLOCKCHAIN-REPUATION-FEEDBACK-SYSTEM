@@ -1,251 +1,180 @@
-# ChainTrust — Blockchain-Based Decentralized Trust and Reputation System
+# ChainTrust: Blockchain-Based Decentralized Trust and Reputation System
 
-A working Solidity implementation of the capstone project *"Blockchain-Based
-Decentralized Trust and Reputation System with Sybil Resistance and Rater
-Privacy"* (IILM University, B.Tech CSE, Batch 3CSE18).
+A working implementation of the IEEE paper *"Blockchain-Based Decentralized
+Trust and Reputation System with Sybil Resistance and Rater Privacy"*
+(IILM University, B.Tech CSE).
 
-**Team:** Archit Gupta (2410030035), Ayush Kumar (2410030036), Sahitya
-Mishra (2410030037), Keshav Khandelwal (2410030049)
+**Team:** Archit Gupta, Ayush Kumar, Sahitya Mishra, Keshav Khandelwal
 **Guide:** Ankita Maurya
 
----
-
-## Status at a glance
-
-| Component | Status |
-|---|---|
-| Stake-based identity (refundable, timelocked) | ✅ Implemented + tested |
-| Credential-based identity (signed attestation) | ✅ Implemented + tested |
-| Commit-reveal rating protocol | ✅ Implemented + tested |
-| Per-context reputation score with exponential decay | ✅ Implemented + tested |
-| Exportable signed reputation credential | ✅ Implemented + tested (on-chain snapshot + off-chain sign/verify scripts) |
-| ZK-gated private reveal path (interface + integration) | ✅ Interface + mock verifier implemented and tested |
-| Real ZK circuit (circom/snarkjs, proving rater eligibility privately) | ❌ **Not implemented** — see [`docs/zk-proof-status.md`](docs/zk-proof-status.md) |
-| Graph-based off-chain Sybil monitoring service | ❌ **Not implemented** — see [`docs/future-work.md`](docs/future-work.md) |
-| React/Express/Postgres application layers | ❌ Not built here — this repo is the blockchain layer only |
-
-This status table is the whole point of this README existing: nothing
-below should be read as claiming more than what's in the table.
+The demo is a street-food vendor directory. Buyers rate vendors, and the
+system decides how much each rating should count.
 
 ---
 
-## What this actually is
+## Run it
 
-Four Solidity contracts plus two off-chain Node scripts, with a 34-test
-Hardhat suite covering the main flows:
-
-- **`StakeRegistry.sol`** — holds refundable ETH stakes. Deposit, request a
-  timelocked withdrawal (3 days), withdraw, or get slashed by an authorized
-  slasher contract.
-- **`IdentityRegistry.sol`** — the "adjustable identity cost" mechanism.
-  A user becomes eligible to rate others either by locking
-  `StakeRegistry.MIN_STAKE` (0.01 ETH) or by presenting an ECDSA signature
-  from a trusted off-chain credential issuer. Either path (or both) sets
-  the same on-chain eligibility flag.
-- **`ReputationEngine.sol`** — commit-reveal ratings
-  (`commitRating` → wait out the commit window → `revealRating` with the
-  original salt), a per-context reputation score computed as a
-  scaled-integer exponential moving average with time-based decay, an
-  optional ZK-gated reveal path (`revealRatingViaProof`), and an on-chain
-  credential-snapshot function (`issueCredentialSnapshot`).
-- **`contracts/mocks/MockZKVerifier.sol`** — a clearly-labeled test double
-  so the ZK-gated code path can be exercised without a real circuit.
-- **`scripts/issueCredential.js`** / **`scripts/verifyCredential.js`** — a
-  real, working off-chain pair: one calls the contract, signs the result,
-  and writes a portable JSON credential; the other verifies that
-  credential's signature **completely offline**, with no RPC/blockchain
-  access, using only `ethers.js`.
-
-## Why it's built this way (mapping back to the report)
-
-- **Decentralized reputation trilemma** (generalizable / trustless /
-  Sybil-resistant — pick two): this system picks trustless + Sybil-resistant
-  by gating rating rights behind stake-or-credential, at the cost of not
-  being fully permissionless for strangers with zero capital and no
-  credential.
-- **Adjustable identity cost**: `IdentityRegistry` literally offers the two
-  alternative costs (capital via `StakeRegistry`, or a credential
-  signature) side by side.
-- **Rater privacy via commit-reveal**: a rating's value can't be read from
-  the mempool before it's revealed, preventing copy/front-running attacks
-  on the *value*. Note this does **not** hide *who* rated whom — the
-  reveal transaction is still sent by the rater's address. Hiding the
-  rater's identity entirely is what the ZK-gated path is for, and that
-  path's cryptography is not implemented (see the status table above).
-- **Per-context decaying reputation**: `ReputationEngine` keys scores by
-  `(subject, context)` so a reputation built as a "seller" doesn't
-  automatically vouch for someone as a "code reviewer," and old ratings
-  lose weight over time via the decay function.
-- **Exportable credential**: the on-chain snapshot plus off-chain
-  sign/verify scripts let a third-party platform accept a reputation score
-  without needing its own RPC connection to this chain — it just checks an
-  ECDSA signature.
-
-## Architecture
-
-```
-Rater                         Subject
-  |                              ^
-  | 1. commitRating(hash)        |
-  v                              |
-+-----------------------------------------------+
-|              ReputationEngine.sol              |
-|  commit-reveal -> scaled EMA score -> decay    |
-+-----------------------------------------------+
-        ^ isEligibleRater()            |
-        |                              | issueCredentialSnapshot()
-+--------------------+         +------------------------+
-| IdentityRegistry.sol|         |  (off-chain) attester  |
-| stake OR credential |         |  scripts/issueCredential.js
-+--------------------+         |  -> signs -> JSON file  |
-        ^                       +------------------------+
-        | isAboveMinStake()              |
-        |                                v
-+--------------------+         scripts/verifyCredential.js
-|  StakeRegistry.sol  |         (offline signature check)
-+--------------------+
-```
-
-## Project layout
-
-```
-contracts/
-  StakeRegistry.sol
-  IdentityRegistry.sol
-  ReputationEngine.sol
-  interfaces/
-    IIdentityRegistry.sol
-    IZKVerifier.sol
-  mocks/
-    MockZKVerifier.sol
-scripts/
-  deploy.js
-  issueCredential.js
-  verifyCredential.js
-  credentialHash.js
-test/
-  StakeRegistry.test.js
-  IdentityRegistry.test.js
-  ReputationEngine.test.js
-docs/
-  zk-proof-status.md
-  future-work.md
-hardhat.config.js
-```
-
-## Setup
-
-Requires Node.js 18+ and npm.
+You need Node.js 18+ and Python 3.10+.
 
 ```bash
 npm install
-npx hardhat compile
-npx hardhat test
+npm run dev          # or: ./scripts/dev.sh
 ```
 
-You should see all tests pass (34 at time of writing) covering staking,
-withdrawal timelocks, slashing, stake- and credential-based identity
-registration (including signature/expiry/replay checks), the full
-commit-reveal rating lifecycle, the EMA scoring math, exponential decay,
-the ZK-gated path against the mock verifier, and the credential snapshot
-event.
+Open **http://localhost:8000** once it prints `Ready`. The script:
 
-## Running a local deployment
+1. starts a local Hardhat chain on `127.0.0.1:8545`,
+2. deploys the contracts with a 30-second commit window,
+3. seeds 5 vendors, 24 honest buyers, about 180 ratings and 5 fake accounts that pump one vendor,
+4. builds the web app,
+5. starts the API, indexer and auto-anchoring service on `:8000`.
+
+Use `npm run dev:empty` to start with no demo data. Press Ctrl+C to stop
+everything. Logs go to `.run/`.
+
+If the Solidity compiler download is blocked on your network, run
+`USE_SOLCJS=1 npm run dev` to use the bundled JavaScript compiler.
+
+### Wallets
+
+- **No setup:** click *Connect wallet* and choose *Buyer 1–8*. These are
+  funded Hardhat test accounts, and transactions are signed for you.
+- **MetaMask:** add a network with RPC `http://127.0.0.1:8545`, chain ID
+  `31337` and currency `ETH`. Then use *My identity → Get test ETH* to fund
+  your own address. The app asks MetaMask to switch networks for you.
+
+### Try the main flow
+
+1. **My identity:** stake test ETH, or register with an email credential.
+2. **Vendors:** open a vendor and choose *I ordered from this vendor*. The
+   backend signs a one-time order token.
+3. Pick stars and choose *Seal verified rating*. Only a hash goes on chain.
+4. After 30 seconds (or *Skip the wait* on the local chain), choose *Reveal*.
+5. Watch the score's Beta curve and lower bound update. The *Every rating*
+   table shows how much each rating counted and why.
+6. **Verify** replays every on-chain event, recomputes the scores and checks
+   the result against the Merkle root anchored on chain.
+7. **Attack lab** shows simulator results. **Watchlist** shows the
+   collusion and Sybil detector's risk levels.
+
+---
+
+## What's in the repo
+
+| Part | Where | What it does |
+|---|---|---|
+| Smart contracts | `contracts/` | Stake and credential identity, commit-reveal ratings, attestor-signed interaction tokens, Merkle score-root anchoring, credential revocation, on-chain running score |
+| Scoring engine | `engine/` | The paper's model (Beta posterior, lower bound, lagged leave-one-out credibility, capped assurance, asymmetric decay, unverified cap, repeat damping), 4 baselines, attack simulator, exact Wilcoxon test, graph detector |
+| Backend | `backend/` | FastAPI app: event indexer (SQLite), score computation, epoch anchoring, order-token attestor, credential issuer and verifier, admin and detector endpoints |
+| Web app | `frontend/` | React + Vite + ethers v6: vendors, rating flow, identity, verification, attack lab, watchlist |
+| Scripts | `scripts/` | `deploy.js`, `seed-demo.js`, `dev.sh`, offline credential issue/verify |
+
+### How a rating's weight is computed
+
+```
+w = V · T · C · S · (1 − A) · k^(−1/2)
+```
+
+- **V**: 1.0 if the order token was verified, 0.2 if not.
+- **T**: freshness. Negative evidence decays 3× slower than positive.
+- **C**: rater credibility, from lagged leave-one-out agreement.
+- **S**: identity assurance, which grows with stake but is capped.
+- **A**: anomaly risk from the detector.
+- **k**: the number of times this rater has rated this vendor.
+
+Scores are a Beta posterior. Vendors are ranked by the 10th-percentile lower
+bound, so a few glowing reviews can't beat a long track record.
+
+### Trust model
+
+- The contracts are the source of truth for every rating event.
+- The backend computes scores off chain. It anchors a Merkle root of all
+  scores each epoch, so anyone can replay the events and check the result
+  (the *Verify* page does this in the browser).
+- The detector only flags accounts. Only a human-confirmed risk level D can
+  lead to revoking an identity.
+
+---
+
+## Tests
 
 ```bash
-# terminal 1
-npx hardhat node
-
-# terminal 2
-npx hardhat run scripts/deploy.js --network localhost
+npx hardhat test                          # 51 contract tests
+cd engine && python3 -m pytest -q         # 18 engine tests
+# with the stack running (npm run dev:empty):
+python3 backend/tests/e2e.py              # 25 end-to-end checks
 ```
 
-This deploys `StakeRegistry`, `IdentityRegistry`, `MockZKVerifier`, and
-`ReputationEngine`, authorizes `IdentityRegistry` as a `StakeRegistry`
-slasher, and writes the resulting addresses to
-`deployments/localhost.json` (git-ignored — it's a local run artifact).
-
-## Trying the exportable credential flow yourself
-
-After deploying locally and getting at least one rater to commit+reveal a
-rating for some subject/context (see the commit-reveal usage below, or
-adapt the flow used in `test/ReputationEngine.test.js`):
+Re-run the simulator (30 seeds, about 25 s):
 
 ```bash
-REPUTATION_ENGINE_ADDRESS=<address from deployments/localhost.json> \
-SUBJECT_ADDRESS=<the rated address> \
-CONTEXT_LABEL="marketplace-seller" \
-npx hardhat run scripts/issueCredential.js --network localhost
+npm run simulate
 ```
 
-This prints the signed credential JSON and writes it under `credentials/`
-(also git-ignored). Then verify it with zero blockchain access:
+### Results from this implementation (30 seeds)
 
-```bash
-node scripts/verifyCredential.js credentials/<the-file>.json <expected-attester-address>
-```
+Error in the target vendor's score caused by the attack (lower is better):
 
-The script recomputes the payload hash, recovers the signer from the
-signature, and reports whether it matches — tampering with any field in
-the JSON (try editing the score) invalidates the signature, as you'd
-expect.
+| Attack | Simple avg. | Stake-weighted | Proposed (mean) | Proposed (LB) |
+|---|---|---|---|---|
+| 10 Sybils | 0.282 | 0.168 | 0.018 | 0.014 |
+| 30 Sybils | 0.493 | 0.334 | 0.052 | 0.043 |
+| 100 Sybils | 0.671 | 0.541 | 0.144 | 0.132 |
+| Collusion ring of 10 | 0.252 | 0.127 | 0.014 | 0.011 |
+| 1000 unverified Sybils | 0.781 | 0.745 | 0.176 | 0.163 |
 
-## Using the commit-reveal rating flow
+All differences against the proposed method give p < 1e-8 (exact Wilcoxon
+signed-rank test). The trade-off is a higher clean error: 0.046 against
+0.017 for a simple average.
 
-```js
-// 1. Rater becomes eligible by staking:
-await stakeRegistry.connect(rater).deposit({ value: ethers.parseEther("0.01") });
-await identityRegistry.connect(rater).registerWithStake();
+> These numbers come from the rebuilt engine and do not exactly match
+> Table III in the paper (for example, 30 Sybils gives 0.052 here). Re-run
+> `npm run simulate` and use those numbers if you update the paper.
 
-// 2. Rater commits a hidden rating for (subject, context):
-const context = ethers.keccak256(ethers.toUtf8Bytes("marketplace-seller"));
-const salt = ethers.encodeBytes32String("some-random-salt");
-const ratingValue = 5; // 1..5
-const commitHash = ethers.keccak256(
-  ethers.solidityPacked(
-    ["address", "bytes32", "address", "uint256", "bytes32"],
-    [subject.address, context, rater.address, ratingValue, salt]
-  )
-);
-await reputationEngine.connect(rater).commitRating(subject.address, context, commitHash);
-
-// 3. Wait out the 1-day commit window, then reveal with the original value+salt:
-await reputationEngine.connect(rater).revealRating(subject.address, context, ratingValue, salt);
-
-// 4. Read the resulting (decay-adjusted) score at any time:
-const score = await reputationEngine.currentScore(subject.address, context);
-```
-
-Scores are scaled by `SCALE = 10000` (so `10000` == a perfect 5-star
-running average, `2000` == a 1-star average); see the NatSpec comments in
-`ReputationEngine.sol` for the exact EMA and decay formulas.
+---
 
 ## Deploying to Sepolia
 
-`hardhat.config.js` already defines a `sepolia` network entry matching the
-report's stated deployment target, but **no deployment to Sepolia has
-actually been made from this repository** — treat the network entry as
-ready-to-use scaffolding, not a claim that live contracts exist.
+1. Create a **new, throwaway** MetaMask account for deploying. Never use a
+   wallet that holds real funds.
+2. Get Sepolia test ETH from a faucet (Google Cloud Web3, Alchemy or
+   sepoliafaucet.com).
+3. `cp .env.example .env` and fill in `SEPOLIA_RPC_URL` and `PRIVATE_KEY`.
+   Keep `.env` on your machine only. It is git-ignored. Never paste a key
+   into a chat, an issue or a commit.
+4. Deploy with a small stake:
 
-```bash
-export SEPOLIA_RPC_URL="<your RPC URL>"
-export PRIVATE_KEY="<deployer private key, 0x-prefixed>"
-npx hardhat run scripts/deploy.js --network sepolia
-```
+   ```bash
+   MIN_STAKE_ETH=0.001 npm run deploy:sepolia
+   ```
 
-## Known gaps (read before assuming more is implemented than is)
+   This writes `deployments/11155111.json`.
+5. Run the backend against it. In `backend/.env`, set `RPC_URL`,
+   `BACKEND_PRIVATE_KEY` (the deployer key, or the `BACKEND_ADDRESS` key)
+   and a random `ADMIN_TOKEN`. Then:
 
-- The ZK-proof component is an interface + mock only — see
-  [`docs/zk-proof-status.md`](docs/zk-proof-status.md) for the full
-  breakdown of what would still need to be built.
-- The off-chain graph-based Sybil-monitoring service described in the
-  report is not implemented — see
-  [`docs/future-work.md`](docs/future-work.md).
-- No frontend or backend indexing service is included; this repo is the
-  blockchain layer only.
-- Contracts use simple single-owner admin control, not a multisig/DAO/
-  timelock — fine for a capstone demo, not for a real-value deployment.
+   ```bash
+   cd frontend && npx vite build && cd ../backend
+   python3 -m uvicorn app.main:app --port 8000
+   ```
+
+Users connect with MetaMask on Sepolia. The faucet and *Skip the wait*
+buttons only appear on the local chain.
+
+---
+
+## Known gaps
+
+- **ZK private reveal:** the contract path and verifier interface exist,
+  but there is no real circuit. Tests use a mock verifier. See
+  [`docs/zk-proof-status.md`](docs/zk-proof-status.md).
+- **Centralized roles:** the attestor, anchorer and credential issuer are
+  each a single key held by the backend. There is no multisig and no
+  upgradeability.
+- **Indexer:** SQLite polling is fine for a demo but not for large-scale use.
+
+More in [`docs/future-work.md`](docs/future-work.md).
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT
